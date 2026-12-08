@@ -9,14 +9,22 @@ var chalk = require('chalk')
 var webpack = require('webpack')
 var config = require('../config')
 var webpackConfig = require('./webpack.prod.conf')
+var MessagePort = require('worker_threads').MessagePort
 
 var spinner = ora('building for production...')
 spinner.start()
 
 rm(path.join(config.build.assetsRoot, config.build.assetsSubDirectory), err => {
   if (err) throw err
-  webpack(webpackConfig, function (err, stats) {
+  var compiler = webpack(webpackConfig, function (err, stats) {
     spinner.stop()
+    if (typeof compiler.purgeInputFileSystem === 'function') {
+      compiler.purgeInputFileSystem()
+    }
+    // Vue's Node scheduler leaves these build-only ports referenced.
+    process._getActiveHandles().forEach((handle) => {
+      if (handle instanceof MessagePort) handle.unref()
+    })
     if (err) throw err
     process.stdout.write(stats.toString({
       colors: true,
