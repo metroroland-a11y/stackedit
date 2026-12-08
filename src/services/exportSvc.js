@@ -45,7 +45,7 @@ export default {
   async applyTemplate(fileId, template = {
     value: '{{{files.0.content.text}}}',
     helpers: '',
-  }, pdf = false) {
+  }) {
     const file = store.state.file.itemsById[fileId];
     const content = await localDbSvc.loadItem(`${fileId}/content`);
     const properties = utils.computeProperties(content.properties);
@@ -74,7 +74,6 @@ export default {
     }));
     const toc = groupHeadings(headings);
     const view = {
-      pdf,
       files: [{
         name: file.name,
         content: {

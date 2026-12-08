@@ -1,4 +1,4 @@
-import renderAbc from 'abcjs/src/api/abc_tunebook_svg';
+import abcjs from 'abcjs';
 import extensionSvc from '../services/extensionSvc';
 
 const render = (elt) => {
@@ -8,7 +8,7 @@ const render = (elt) => {
   divElt.className = 'abc-notation-block';
   // Replace the pre element with the div
   elt.parentNode.parentNode.replaceChild(divElt, elt.parentNode);
-  renderAbc(divElt, content, {});
+  abcjs.renderAbc(divElt, content, {});
 };
 
 extensionSvc.onGetOptions((options, properties) => {

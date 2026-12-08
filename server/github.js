@@ -1,37 +1,44 @@
-const qs = require('qs'); // eslint-disable-line import/no-extraneous-dependencies
 const request = require('request');
 const conf = require('./conf');
 
 function githubToken(clientId, code) {
   return new Promise((resolve, reject) => {
+    if (!clientId || clientId !== conf.values.githubClientId || !code) {
+      reject(new Error('Invalid OAuth request.'));
+      return;
+    }
     request({
       method: 'POST',
       url: 'https://github.com/login/oauth/access_token',
-      qs: {
-        client_id: clientId,
+      form: {
+        client_id: conf.values.githubClientId,
         client_secret: conf.values.githubClientSecret,
         code,
       },
+      headers: { Accept: 'application/json' },
+      json: true,
     }, (err, res, body) => {
       if (err) {
         reject(err);
+        return;
       }
-      const token = qs.parse(body).access_token;
-      if (token) {
-        resolve(token);
+      if (res && res.statusCode >= 200 && res.statusCode < 300 && body.access_token) {
+        resolve(body.access_token);
       } else {
-        reject(res.statusCode);
+        reject(new Error('GitHub rejected the authorization code.'));
       }
     });
   });
 }
 
 exports.githubToken = (req, res) => {
-  githubToken(req.query.clientId, req.query.code)
+  const body = req.body || {};
+  githubToken(body.clientId, body.code)
     .then(
-      token => res.send(token),
-      err => res
+      token => res.set('Cache-Control', 'no-store').type('text/plain').send(token),
+      () => res
         .status(400)
-        .send(err ? err.message || err.toString() : 'bad_code'),
+        .set('Cache-Control', 'no-store')
+        .send('GitHub authorization failed.'),
     );
 };

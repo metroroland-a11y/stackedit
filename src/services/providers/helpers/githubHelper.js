@@ -77,9 +77,9 @@ export default {
 
     // Exchange code with token
     const accessToken = (await networkSvc.request({
-      method: 'GET',
+      method: 'POST',
       url: 'oauth2/githubToken',
-      params: {
+      body: {
         clientId,
         code,
       },

@@ -150,11 +150,6 @@ export default [
         'Main workspace synced',
         'Sign in with Google to sync your main workspace with your Google Drive app data folder.',
       ),
-      new Feature(
-        'sponsor',
-        'Sponsor',
-        'Sign in with Google and sponsor StackEdit to unlock PDF and Pandoc exports.',
-      ),
     ],
   ),
   new Feature(
@@ -470,16 +465,6 @@ export default [
         'exportHtml',
         'HTML exporter',
         'Use the "Import/export" menu to export a file to disk as an HTML file using a Handlebars template.',
-      ),
-      new Feature(
-        'exportPdf',
-        'PDF exporter',
-        'Use the "Import/export" menu to export a file to disk as a PDF file.',
-      ),
-      new Feature(
-        'exportPandoc',
-        'Pandoc exporter',
-        'Use the "Import/export" menu to export a file to disk using Pandoc.',
       ),
     ],
   ),
