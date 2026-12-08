@@ -2,10 +2,7 @@ const compression = require('compression');
 const serveStatic = require('serve-static');
 const bodyParser = require('body-parser');
 const path = require('path');
-const user = require('./user');
 const github = require('./github');
-const pdf = require('./pdf');
-const pandoc = require('./pandoc');
 const conf = require('./conf');
 
 const resolvePath = pathToResolve => path.join(__dirname, '..', pathToResolve);
@@ -24,14 +21,8 @@ module.exports = (app) => {
     app.use(compression());
   }
 
-  app.get('/oauth2/githubToken', github.githubToken);
+  app.post('/oauth2/githubToken', bodyParser.json(), github.githubToken);
   app.get('/conf', (req, res) => res.send(conf.publicValues));
-  app.get('/userInfo', user.userInfo);
-  app.post('/pdfExport', pdf.generate);
-  app.post('/pandocExport', pandoc.generate);
-  app.post('/paypalIpn', bodyParser.urlencoded({
-    extended: false,
-  }), user.paypalIpn);
 
   // Serve landing.html
   app.get('/', (req, res) => res.sendFile(resolvePath('static/landing/index.html')));

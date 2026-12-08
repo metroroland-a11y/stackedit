@@ -31,21 +31,10 @@
       <div>Export as HTML</div>
       <span>Generate an HTML page from a template.</span>
     </menu-entry>
-    <menu-entry @click.native="exportPdf">
-      <icon-download slot="icon"></icon-download>
-      <div><div class="menu-entry__label" :class="{'menu-entry__label--warning': !isSponsor}">sponsor</div> Export as PDF</div>
-      <span>Produce a PDF from an HTML template.</span>
-    </menu-entry>
-    <menu-entry @click.native="exportPandoc">
-      <icon-download slot="icon"></icon-download>
-      <div><div class="menu-entry__label" :class="{'menu-entry__label--warning': !isSponsor}">sponsor</div> Export with Pandoc</div>
-      <span>Convert to PDF, Word, EPUB...</span>
-    </menu-entry>
   </div>
 </template>
 
 <script>
-import { mapGetters } from 'vuex';
 import TurndownService from 'turndown/lib/turndown.browser.umd';
 import htmlSanitizer from '../../libs/htmlSanitizer';
 import MenuEntry from './common/MenuEntry';
@@ -76,7 +65,6 @@ export default {
   components: {
     MenuEntry,
   },
-  computed: mapGetters(['isSponsor']),
   methods: {
     async onImportMarkdown(evt) {
       const file = evt.target.files[0];
@@ -110,16 +98,6 @@ export default {
     async exportHtml() {
       try {
         await store.dispatch('modal/open', 'htmlExport');
-      } catch (e) { /* Cancel */ }
-    },
-    async exportPdf() {
-      try {
-        await store.dispatch('modal/open', 'pdfExport');
-      } catch (e) { /* Cancel */ }
-    },
-    async exportPandoc() {
-      try {
-        await store.dispatch('modal/open', 'pandocExport');
       } catch (e) { /* Cancel */ }
     },
   },

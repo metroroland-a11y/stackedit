@@ -27,17 +27,9 @@ spec:
           volumeMounts:
             - mountPath: /run
               name: run-volume
-            - mountPath: /tmp
-              name: tmp-volume
           env:
             - name: PORT
               value: "80"
-            - name: PAYPAL_RECEIVER_EMAIL
-              value: {{ .Values.paypalReceiverEmail }}
-            - name: AWS_ACCESS_KEY_ID
-              value: {{ .Values.awsAccessKeyId }}
-            - name: AWS_SECRET_ACCESS_KEY
-              value: {{ .Values.awsSecretAccessKey }}
             - name: DROPBOX_APP_KEY
               value: {{ .Values.dropboxAppKey }}
             - name: DROPBOX_APP_KEY_FULL
@@ -70,8 +62,6 @@ spec:
             {{- toYaml .Values.resources | nindent 12 }}
       volumes:
       - name: run-volume
-        emptyDir: {}
-      - name: tmp-volume
         emptyDir: {}
       {{- with .Values.nodeSelector }}
       nodeSelector:

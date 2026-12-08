@@ -10,9 +10,6 @@ githubClientId: ""
 githubClientSecret: ""
 wordpressClientId: ""
 wordpressSecret: ""
-paypalReceiverEmail: ""
-awsAccessKeyId: ""
-awsSecretAccessKey: ""
 
 replicaCount: 1
 
